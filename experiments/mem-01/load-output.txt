@@ -1,0 +1,24 @@
+=== Memory allocation 1 ===
+2026-11-28T14:08:24Z
+{"allocated_mb":50,"blocks":1}
+NAME                           CPU(cores)   MEMORY(bytes)   
+thesis-demo-5df8cf968d-qhcz4   4m           56Mi            
+=== Memory allocation 2 ===
+2026-11-28T14:08:55Z
+{"allocated_mb":50,"blocks":2}
+NAME                           CPU(cores)   MEMORY(bytes)   
+thesis-demo-5df8cf968d-qhcz4   3m           106Mi           
+=== Memory allocation 3 ===
+2026-11-28T14:09:25Z
+{"allocated_mb":50,"blocks":3}
+NAME                           CPU(cores)   MEMORY(bytes)   
+thesis-demo-5df8cf968d-qhcz4   6m           156Mi           
+=== Memory allocation 4 ===
+2026-11-28T14:09:55Z
+{"allocated_mb":50,"blocks":4}
+NAME                           CPU(cores)   MEMORY(bytes)   
+thesis-demo-5df8cf968d-qhcz4   3m           206Mi           
+=== Memory allocation 5 ===
+2026-11-28T14:10:25Z
+curl: (52) Empty reply from server
+Request failed. Stopping memory allocation.

@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.kubeconfig
+kubeconfig
+.kube/
+secrets/
+
+# Logs
+*.log
+logs/
+
+# Generated experiment data
+incident-context*.json
+experiments/**/*.json
+
+# Editors and IDE
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db

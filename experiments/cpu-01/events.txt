@@ -1,0 +1,9 @@
+LAST SEEN   TYPE      REASON              OBJECT                              MESSAGE
+27m         Normal    Scheduled           pod/thesis-demo-5df8cf968d-qhcz4    Successfully assigned thesis-demo/thesis-demo-5df8cf968d-qhcz4 to thesis-k3s-worker
+27m         Normal    Pulling             pod/thesis-demo-5df8cf968d-qhcz4    Pulling image "python:3.12-slim"
+27m         Normal    SuccessfulCreate    replicaset/thesis-demo-5df8cf968d   Created pod: thesis-demo-5df8cf968d-qhcz4
+27m         Normal    ScalingReplicaSet   deployment/thesis-demo              Scaled up replica set thesis-demo-5df8cf968d from 0 to 1
+27m         Normal    Pulled              pod/thesis-demo-5df8cf968d-qhcz4    Successfully pulled image "python:3.12-slim" in 4.474s (4.474s including waiting). Image size: 43286505 bytes.
+27m         Normal    Created             pod/thesis-demo-5df8cf968d-qhcz4    Container created
+27m         Normal    Started             pod/thesis-demo-5df8cf968d-qhcz4    Container started
+27m         Warning   Unhealthy           pod/thesis-demo-5df8cf968d-qhcz4    Startup probe failed: Get "http://10.42.3.15:8000/health": dial tcp 10.42.3.15:8000: connect: connection refused

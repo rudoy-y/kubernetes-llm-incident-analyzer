@@ -1,0 +1,83 @@
+Name:             thesis-demo-5df8cf968d-qhcz4
+Namespace:        thesis-demo
+Priority:         0
+Service Account:  default
+Node:             thesis-k3s-worker/172.31.23.145
+Start Time:       Sun, 22 Nov 2026 11:23:47 +0000
+Labels:           app=thesis-demo
+                  pod-template-hash=5df8cf968d
+Annotations:      <none>
+Status:           Running
+IP:               10.42.3.23
+IPs:
+  IP:           10.42.3.23
+Controlled By:  ReplicaSet/thesis-demo-5df8cf968d
+Containers:
+  demo:
+    Container ID:  containerd://189257cb824f6f83e8c6588cb0803ed41a0f5ff315e328659e31f6a2f64a537a
+    Image:         python:3.12-slim
+    Image ID:      docker.io/library/python@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b
+    Port:          8000/TCP (http)
+    Host Port:     0/TCP (http)
+    Command:
+      /bin/sh
+      -c
+    Args:
+      pip install --no-cache-dir \
+        fastapi==0.115.12 \
+        uvicorn==0.34.2 \
+        prometheus-client==0.21.1
+      exec uvicorn app:app --host 0.0.0.0 --port 8000
+      
+    State:          Running
+      Started:      Sat, 28 Nov 2026 14:10:26 +0000
+    Last State:     Terminated
+      Reason:       OOMKilled
+      Exit Code:    137
+      Started:      Sat, 28 Nov 2026 13:17:20 +0000
+      Finished:     Sat, 28 Nov 2026 14:10:25 +0000
+    Ready:          True
+    Restart Count:  3
+    Limits:
+      cpu:     500m
+      memory:  256Mi
+    Requests:
+      cpu:        100m
+      memory:     128Mi
+    Liveness:     http-get http://:8000/health delay=30s timeout=1s period=10s successThreshold=1 failureThreshold=3
+    Readiness:    http-get http://:8000/ready delay=20s timeout=1s period=5s successThreshold=1 failureThreshold=3
+    Startup:      http-get http://:8000/health delay=0s timeout=1s period=5s successThreshold=1 failureThreshold=60
+    Environment:  <none>
+    Mounts:
+      /app from app (ro)
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-cwjpj (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  app:
+    Type:      ConfigMap (a volume populated by a ConfigMap)
+    Name:      thesis-demo-code
+    Optional:  false
+  kube-api-access-cwjpj:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason          Age                  From     Message
+  ----     ------          ----                 ----     -------
+  Normal   SandboxChanged  55m                  kubelet  Pod sandbox changed, it will be killed and re-created.
+  Normal   Pulled          2m15s (x2 over 55m)  kubelet  spec.containers{demo}: Container image "python:3.12-slim" already present on machine and can be accessed by the pod
+  Normal   Created         2m15s (x2 over 55m)  kubelet  spec.containers{demo}: Container created
+  Normal   Started         2m15s (x2 over 55m)  kubelet  spec.containers{demo}: Container started
+  Warning  Unhealthy       2m7s (x5 over 55m)   kubelet  spec.containers{demo}: Startup probe failed: Get "http://10.42.3.23:8000/health": dial tcp 10.42.3.23:8000: connect: connection refused

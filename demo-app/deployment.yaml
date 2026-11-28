@@ -1,0 +1,100 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: thesis-demo
+  namespace: thesis-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: thesis-demo
+  template:
+    metadata:
+      labels:
+        app: thesis-demo
+    spec:
+      containers:
+        - name: demo
+          image: python:3.12-slim
+          command:
+            - /bin/sh
+            - -c
+          args:
+            - |
+              pip install --no-cache-dir \
+                fastapi==0.115.12 \
+                uvicorn==0.34.2 \
+                prometheus-client==0.21.1
+              exec uvicorn app:app --host 0.0.0.0 --port 8000
+          workingDir: /app
+          ports:
+            - containerPort: 8000
+              name: http
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8000
+            initialDelaySeconds: 20
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            periodSeconds: 5
+            failureThreshold: 60
+          volumeMounts:
+            - name: app
+              mountPath: /app
+              readOnly: true
+      volumes:
+        - name: app
+          configMap:
+            name: thesis-demo-code
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: thesis-demo
+  namespace: thesis-demo
+  labels:
+    app: thesis-demo
+spec:
+  selector:
+    app: thesis-demo
+  ports:
+    - name: http
+      port: 8000
+      targetPort: 8000
+  type: ClusterIP
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: thesis-demo
+  namespace: thesis-demo
+  labels:
+    release: monitoring
+spec:
+  namespaceSelector:
+    matchNames:
+      - thesis-demo
+  selector:
+    matchLabels:
+      app: thesis-demo
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s

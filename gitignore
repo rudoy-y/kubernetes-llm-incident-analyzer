@@ -1,0 +1,16 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+.kube/
+kubeconfig*
+*.pem
+*.key
+*.p12
+*.pfx
+/analyzer/incident-context.json
+/analyzer/diagnosis.json
+*.tar.gz
